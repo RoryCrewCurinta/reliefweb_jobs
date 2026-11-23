@@ -5,7 +5,8 @@ Setup - add one line to .env (no quotes):
   BACKUP_DIR=C:\\path\\to\\your\\SharePoint\\folder
 
 Usage:
-  python backup.py      # run after each harvest; keeps the newest 3 backups
+  python backup.py            # run after each harvest; keeps the newest 3 backups
+  python backup.py --check    # test the setup only; makes no backup, deletes nothing
 
 Restore:
   1. Unzip the newest backup into an empty folder, e.g. C:\\restore
@@ -14,6 +15,8 @@ Restore:
 """
 import datetime as dt
 import os
+import shutil
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -34,6 +37,22 @@ def main():
     dest = Path(dest)
     if not dest.is_dir():
         raise SystemExit(f"BACKUP_DIR not found: {dest}")
+
+    # Check mode: test the folder, the database and free space, then stop
+    if "--check" in sys.argv:
+        probe = dest / "_write_test.tmp"
+        probe.write_text("ok")
+        probe.unlink()
+        con = duckdb.connect(DB, read_only=True)
+        n = con.execute("SELECT count(*) FROM jobs").fetchone()[0]
+        con.close()
+        free_gb = shutil.disk_usage(tempfile.gettempdir()).free / 1e9
+        print(f"OK: can write to {dest}")
+        print(f"OK: database opens, {n:,} jobs")
+        print(f"Temp space free: {free_gb:,.0f} GB")
+        for p in sorted(dest.glob(f"{PREFIX}*.zip")):
+            print(f"Existing backup: {p.name} ({p.stat().st_size / 1e6:,.0f} MB)")
+        return
 
     name = f"{PREFIX}{dt.datetime.now():%Y%m%d_%H%M}.zip"
 
