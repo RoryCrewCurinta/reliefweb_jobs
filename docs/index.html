@@ -230,20 +230,22 @@ select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line)
 .storycard .sc-d{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
 .storycard .sc-go{font-family:var(--font-display);font-weight:600;font-size:13.5px;color:var(--accent-ink);white-space:nowrap}
 @media (max-width:640px){.storycard{grid-template-columns:minmax(0,1fr)}}
-.signup{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:14px 32px;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
-.signup h3{font-size:18px;font-weight:600;margin-bottom:4px}
-.signup p{margin:0;color:var(--ink-2);font-size:13.5px}
+.signup{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:14px 32px;align-items:center;background:#2A6CBC;color:#fff;border:0;border-radius:var(--r);padding:24px 26px}
+.signup h3{font-size:21px;font-weight:600;margin-bottom:4px;color:#fff}
+.signup p{margin:0;color:rgba(255,255,255,.92);font-size:14.5px}
 .signup form{display:flex;gap:8px}
-.signup input[type=email]{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink)}
-.signup button{font-family:var(--font-display);font-weight:600;font-size:14px;padding:9px 16px;border:0;border-radius:var(--r);background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap}
-.signup button:hover{filter:brightness(1.08)}
+.signup input[type=email]{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 12px;border:1px solid #fff;border-radius:var(--r);background:#fff;color:#16202c}
+.signup input[type=email]::placeholder{color:#6b7785}
+.signup input[type=email]:focus-visible,.signup button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.signup button{font-family:var(--font-display);font-weight:600;font-size:14px;padding:10px 16px;border:0;border-radius:var(--r);background:#10243d;color:#fff;cursor:pointer;white-space:nowrap}
+.signup button:hover{background:#0a1829}
 .signup button[disabled]{opacity:.6;cursor:wait}
-.signup .fine{font-size:12px;color:var(--muted);margin:8px 0 0}
-.signup .fine a{color:var(--accent-ink)}
-.signup .msg{font-size:13px;margin-top:8px}
+.signup .fine{font-size:12px;color:rgba(255,255,255,.85);margin:8px 0 0}
+.signup .fine a{color:#fff;text-decoration:underline}
+.signup .msg{font-size:14px;margin-top:8px;font-weight:500}
 .signup .msg:empty{display:none}
-.signup .msg.ok{color:var(--good)}
-.signup .msg.err{color:var(--bad)}
+.signup .msg.ok{color:#fff}
+.signup .msg.err{color:#FFE08A}
 .signup .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 @media (max-width:760px){.signup{grid-template-columns:minmax(0,1fr)}.signup form{flex-wrap:wrap}.signup button{flex:1 0 100%}}
@@ -355,15 +357,15 @@ select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line)
   </section>
 
   <aside class="signup" aria-labelledby="suTitle1">
-    <div><h3 id="suTitle1">Get the monthly trendline</h3><p>Rising topics, shifting hiring, one email a month. Unsubscribe any time.</p></div>
+    <div><h3 id="suTitle1">Want next month's movers?</h3><p>One email a month: what rose, what fell, and who changed course.</p></div>
     <div>
       <form class="signup-form" novalidate>
         <label class="sr-only" for="suEmail1">Email address</label>
         <input id="suEmail1" type="email" name="email" placeholder="you@organisation.org" autocomplete="email" required>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Get the updates</button>
+        <button type="submit">Send me the movers</button>
       </form>
-      <p class="fine">Double opt-in required. Unsubscribe any time. <a href="https://www.curinta.com/privacy">Privacy notice</a></p>
+      <p class="fine">No spam. Unsubscribe any time. <a href="https://www.curinta.com/privacy">Privacy notice</a></p>
       <p class="msg" role="status" aria-live="polite"></p>
     </div>
   </aside>
@@ -537,9 +539,9 @@ select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line)
         <label class="sr-only" for="suEmail2">Email address</label>
         <input id="suEmail2" type="email" name="email" placeholder="you@organisation.org" autocomplete="email" required>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Get the updates</button>
+        <button type="submit">Get the monthly email</button>
       </form>
-      <p class="fine">Double opt-in required. Unsubscribe any time. <a href="https://www.curinta.com/privacy">Privacy notice</a></p>
+      <p class="fine">No spam. Unsubscribe any time. <a href="https://www.curinta.com/privacy">Privacy notice</a></p>
       <p class="msg" role="status" aria-live="polite"></p>
     </div>
   </aside>
